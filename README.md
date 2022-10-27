@@ -68,7 +68,7 @@ https://github.com/arachnetech/homebridge-mqttthing
             "accessory": "mqttthing",
             "type": "door",
             "name": "DualGate",
-            "url": "mqtt://mqtt.example.org:1883",
+            "url": "mqtt://10.x.x.x:1883",
             "topics": {
                 "getCurrentPosition": "/Gate/percentage",
                 "setTargetPosition": "/Gate/set/percentage",
@@ -87,7 +87,7 @@ https://github.com/arachnetech/homebridge-mqttthing
             "accessory": "mqttthing",
             "type": "door",
             "name": "Pedestrian",
-            "url": "mqtt://mqtt.example.org:1883",
+            "url": "mqtt://10.x.x.x:1883",
             "topics": {
                 "getCurrentPosition": "/Gate/ped_percentage",
                 "setTargetPosition": "/Gate/set/ped_percentage",
