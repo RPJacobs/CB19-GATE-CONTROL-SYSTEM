@@ -49,6 +49,18 @@ class HekOverzicht : Driver
   end
 
   def web_add_main_button()
+    webserver.content_send("<div id='cb19-keys' role='group' aria-label='Hekbediening' style='display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px'>")
+    webserver.content_send("<button type='button' value='both'>Hek</button><button type='button' value='ped'>Loophek</button><button type='button' value='close'>Dicht</button><button type='button' value='stop'>Stop</button></div>")
+    webserver.content_send("<output id='cb19-feedback' role='status'></output>")
+    # Fetch the token from the authenticated status route only when a button is pressed.
+    # Stop can supersede an earlier click that is still waiting for its status response.
+    webserver.content_send("<script>(()=>{const keys=document.getElementById('cb19-keys'),feedback=document.getElementById('cb19-feedback');let active;")
+    webserver.content_send("keys.onclick=async({target:button})=>{if(button.tagName!=='BUTTON'||(active&&button.value!=='stop'))return;if(active)active.abort();")
+    webserver.content_send("const req=new AbortController(),signal=req.signal;active=req;const timer=setTimeout(()=>req.abort(),4500);feedback.textContent='Opdracht versturen…';")
+    webserver.content_send("try{const status=await fetch('/hek-data',{signal,cache:'no-store',mode:'same-origin'});if(!status.ok)throw Error();const {token,id}=await status.json();if(!token||!id||signal.aborted)throw Error();")
+    webserver.content_send("const reply=await fetch('/hek-actie',{method:'POST',mode:'same-origin',signal,body:new URLSearchParams({actie:button.value,token,id})});")
+    webserver.content_send("const text=await reply.text();if(active===req)feedback.textContent=reply.ok?button.textContent+' · '+text:([400,403,409].includes(reply.status)?text:'Opdracht mislukt.');")
+    webserver.content_send("}catch{if(active===req)feedback.textContent='Geen bevestiging ontvangen. Controleer de hekstand.';}finally{clearTimeout(timer);if(active===req)active=null;}};})();</script>")
     webserver.content_send("<form action='/hek'><p><button>Hekoverzicht</button></p></form>")
   end
 
