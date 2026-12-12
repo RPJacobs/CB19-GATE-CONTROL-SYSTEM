@@ -1,5 +1,7 @@
 # CB19 gate control with ESP32 and Tasmota
 
+**English** · [Nederlands · Snelstart](README.nl.md)
+
 [gate.be](gate.be) connects a TMT CB19 gate controller to Home Assistant over local HTTP and to Homebridge over MQTT. The ESP32 reads the gate position over serial, displays all 19 controller settings and provides controls for pairing a remote and learning gate travel. The TMT CHOW cloud service is optional.
 
 This driver has been used with Tasmota32 14.4.1 and a CB19 reporting `P190,PS17062E,V0.3` through `READ DEVINFO`. The gate dashboard, controller settings and learning forms are available in Dutch, English and German. The original hardware photos and serial captures are included [below](#hardware-and-protocol-notes).
